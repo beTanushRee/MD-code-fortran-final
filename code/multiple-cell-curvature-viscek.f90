@@ -48,9 +48,9 @@
 
  do i=1,number_of_cells
  read(ifile,*)x_particle(i),y_particle(i),ex(i),ey(i)
- vx(i) = 0.0d0
- vy(i) = 0.0d0
- v_mag(i) = 0.0d0
+ vx(i)=0.0d0
+ vy(i)=0.0d0
+ v_mag(i)=0.0d0
  end do
  close (ifile)
  
@@ -221,10 +221,10 @@
 
  dx=dx1 + dx2 + dx3
  dy=dy1 + dy2 + dy3
-
- vx(k0) = (dx / dt) - v0
- vy(k0) = (dy / dt) - v0
- v_mag(k0) = sqrt(vx(k0)**2 + vy(k0)**2)
+ 
+vx(k0) = (dx / dt) - v0
+vy(k0) = (dy / dt) - v0
+v_mag(k0) = sqrt(vx(k0)**2 + vy(k0)**2)
  
  x_particle(k0)=x_particle(k0)+dx
  y_particle(k0)=y_particle(k0)+dy 
@@ -385,9 +385,7 @@ if (curvature_interaction==1) then
 
 !!!!!!!!!!!!!!!!! End orientation update !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
- 
  end do
- 
  
  end do
  
@@ -395,14 +393,13 @@ if (curvature_interaction==1) then
  
  ifile=ifile+1
  do i=1,number_of_cells
- write(ifile,*)x_particle(i),y_particle(i),ex(i),ey(i),vx(i),vy(i),v_mag(i)
+ write(ifile,*)x_particle(i),y_particle(i),ex(i),ey(i), vx(i), vy(i), v_mag(i)
  end do
  close(ifile)
  
  end do
  
  end do
-
 
  end program
 
