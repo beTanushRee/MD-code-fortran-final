@@ -264,7 +264,7 @@
  end if
  end do 
 
-!!!!!!!!!revoming the record of particle from old index !!!!!!!!!!
+!!!!!!!!!removing the record of particle from old index !!!!!!!!!!
 
  grid(index_x_old,index_y_old,index_particle)= grid(index_x_old,index_y_old,grid(index_x_old,index_y_old,0)) 
  grid(index_x_old,index_y_old,grid(index_x_old,index_y_old,0))=0
