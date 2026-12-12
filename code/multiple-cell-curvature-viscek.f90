@@ -43,7 +43,7 @@
  Dr2=(2*Dr)**0.5
  
  theta_curv=pi/2
- curvature_strength=0.5    !Vary from 0 to 1
+ curvature_strength=0  !Vary from 0 to 1
  vicsek_strength=1     !Vary from 0 to 1
 
  do i=1,number_of_cells
@@ -264,7 +264,7 @@
  end if
  end do 
 
-!!!!!!!!!revoming the record of particle from old index !!!!!!!!!!
+!!!!!!!!! removing the record of particle from old index !!!!!!!!!!
 
  grid(index_x_old,index_y_old,index_particle)= grid(index_x_old,index_y_old,grid(index_x_old,index_y_old,0)) 
  grid(index_x_old,index_y_old,grid(index_x_old,index_y_old,0))=0
@@ -272,7 +272,7 @@
  grid(index_x_old,index_y_old,0)= grid(index_x_old,index_y_old,0) - 1  
  
  
- !!!!!!!!!adding the record of particle in new index !!!!!!!!!!
+ !!!!!!!!! adding the record of particle in new index !!!!!!!!!!
  
  grid(index_x,index_y,0)= grid(index_x,index_y,0) + 1 
  grid(index_x,index_y,grid(index_x,index_y,0))=k0
@@ -295,7 +295,7 @@
  grid(ngrid+1,index_y,j)=grid(1,index_y,j)
  end do
  
- 
+
  else if ((index_x_old.eq.index_x).and.(index_y_old.ne.index_y)) then
   
  grid(index_x,0,0)=grid(index_x,ngrid,0)   
@@ -308,8 +308,6 @@
  grid(index_x,ngrid+1,j)=grid(index_x,1,j)
  end do  
 
-
- 
  else if ((index_x_old.ne.index_x).and.(index_y_old.ne.index_y)) then 
   
  grid(0,0,0)=grid(ngrid,ngrid,0)  
@@ -332,28 +330,26 @@
  grid(0,ngrid+1,j)=grid(ngrid,1,j) 
  end do  
  
-
  end if  
   
-
 !!!!!!!!!!! end periodic boundary !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ! x_av(k0)=x_av(k0) + dx
 ! y_av(k0)=y_av(k0) + dy
 
 
- 
 !!!!!!!!!!!!!!!!!! End Translational dynamics !!!!!!!!!!!!!!!!!!!!!
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!  Rotational motion of the particle !!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+ w=0.0d0
+ w_vicsek=0.0d0
+
 !!!!!!!!!!!! Initiate curvature interaction !!!!!!!!!!!!!!!!!!!!!!!!!
-
-w=0.0d0
-
- if (curvature_interaction==1) then
+ 
+if (curvature_interaction==1) then
  
  theta_i=atan2(ey(k0),ex(k0))
  !angle=sin(theta_i - theta_curv)
@@ -363,8 +359,6 @@ w=0.0d0
  end if
  
 !!!!!!!!!!!! End curvature interaction !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
- w_vicsek=0.0d0
  
 !!!!!!!!!!!!! Initiate Vicsek interaction !!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -380,7 +374,6 @@ w=0.0d0
  end if
  
 !!!!!!!!!!!!!!!End Vicsek interaction !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 
 !!!!Updating orientation for curvature and/or vicsek interaction !!!!!
 
@@ -422,4 +415,3 @@ w=0.0d0
      fy=y*fr
      return
  end
-

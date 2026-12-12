@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 export LANG=C LC_ALL=C
@@ -9,7 +8,6 @@ mkdir -p .pbc_frames
 
 rm -f .pbc_frames/*
 
-# Select numerical Fortran frames (macOS + Linux compatible)
 frames=$(find . -maxdepth 1 -type f -name 'fort.[0-9]*' |
     awk -F/ '$NF ~ /^fort\.[0-9]+$/ {print $NF}' |
     sort -t. -k2,2n)
