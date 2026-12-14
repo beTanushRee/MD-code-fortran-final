@@ -14,14 +14,14 @@
  grid=0
  kcount=0
  
- number_of_cells=1000
+ number_of_cells=10000
  vicsek_interaction=1
  curvature_interaction=1
 
  iens=1
- itime=200
+ itime=1000
  igap=1000
- lsize=46   !system size
+ lsize=146   !system size
  
  n_cell_max=10
  ngrid=lsize/2
@@ -35,7 +35,7 @@
  e=1.0 !epsilon
  
  D=0.0001 !translational diffusivity
- Dr=0.05 !rotational diffusivity
+ Dr=0.001 !rotational diffusivity
  gamma=1.0 !frictional coefficient
  dt=0.001
  dt2=dt**0.5
@@ -285,9 +285,9 @@ v_mag(k0) = sqrt(vx(k0)**2 + vy(k0)**2)
  if ((index_x_old.ne.index_x).and.(index_y_old.eq.index_y)) then
  
  
- grid(0,index_y,0)=grid(ngrid,i,0) 
+ grid(0,index_y,0)=grid(ngrid,index_y,0) 
  do j=1,grid(0,index_y,0) 
- grid(0,index_y,j)=grid(ngrid,i,j) 
+ grid(0,index_y,j)=grid(ngrid,index_y,j) 
  end do 
  
  grid(ngrid+1,index_y,0)=grid(1,index_y,0) 
@@ -377,11 +377,15 @@ if (curvature_interaction==1) then
 
 !!!!Updating orientation for curvature and/or vicsek interaction !!!!!
 
- ex(k0)=ex(k0) - (w*ey(k0)*dt) - (w_vicsek*ey(k0)*dt) - (Dr2*gauss3*ey(k0))*dt2
- ey(k0)=ey(k0) + (w*ex(k0)*dt) + (w_vicsek*ex(k0)*dt) + (Dr2*gauss3*ex(k0))*dt2
- enorm=(ex(k0)**2+ey(k0)**2)**0.5
- ex(k0)=ex(k0)/enorm
- ey(k0)=ey(k0)/enorm
+ ex_old = ex(k0)
+ ey_old = ey(k0)
+
+ ex(k0) = ex_old - (w*ey_old*dt) - (w_vicsek*ey_old*dt) - (Dr2*gauss3*ey_old)*dt2
+ ey(k0) = ey_old + (w*ex_old*dt) + (w_vicsek*ex_old*dt) + (Dr2*gauss3*ex_old)*dt2
+
+ enorm = sqrt(ex(k0)**2 + ey(k0)**2)
+ ex(k0) = ex(k0) / enorm
+ ey(k0) = ey(k0) / enorm
 
 !!!!!!!!!!!!!!!!! End orientation update !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -404,6 +408,7 @@ if (curvature_interaction==1) then
  end program
 
  subroutine calculate_force(rx,ry,obs_x,obs_y,s,e,fx,fy)
+     implicit real*8(a-h,o-z)
      double precision rx,ry,obs_x,obs_y,s,e,fr,fx,fy
      x=rx-obs_x
      y=ry-obs_y
